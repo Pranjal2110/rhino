@@ -1,0 +1,22 @@
+name: Set difference full check
+on:
+  push:
+    branches: [verify/set-difference-snapshot]
+permissions:
+  contents: read
+jobs:
+  gradle:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+      - run: ./gradlew check
+        env:
+          RHINO_TEST_JAVA_VERSION: '25'
